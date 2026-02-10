@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<title>Memory Game</title>
+<style>
+  body{
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #gameTitle {
+    font-size: 48px;
+    margin-bottom: 30px;
+  }
+
+  .testbtn {
+    background-color: #059862;
+    color: white;
+    font-size: 26px;
+    padding: 22px 50px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 15px;
+  }
+
+  .testbtn:hover {
+    background-color: #059862;
+  }
+</style>
+</head>
+<body>
+  <h1 id="gameTitle">Memory Game!</h1>
+  <!-- Piešķiram pogai id, lai JS to var atrast -->
+  <button id="startBtn" class="testbtn">START</button>
+<button id="infoBtn" class="testbtn info">INFO</button>
+  <!-- JS liekam pašās beigās, lai HTML jau būtu ielādēts -->
+<script>
+  const startButton = document.getElementById('startBtn');
+  const infoButton = document.getElementById('infoBtn');
+
+  if(startButton){
+    startButton.addEventListener('click', function() {
+      window.location.href = 'game.html';
+    });
+  }
+
+  if(infoButton){
+    infoButton.addEventListener('click', function() {
+      alert(
+        "KĀ SPĒLĒT MEMORY GAME:\n\n" +
+        "1. Spied START lai spēlētu spēli.\n" +
+        "2. Spēlē ir jatrod divas vienadas mašīnītes.\n" +
+        "3. Ja atrodi veselu pāri dabusi vienu punktu maximalais ir 8 punkti.\n" +
+        "4. Ja atrodi divas vienādas kartītes paliks atvertas.\n" +
+        "5. Spēle ir domāta lai varetu uzlabot tavu atmiņu vēlu veiksmi.\n" +
+        "6. Mērķis – atrast visus pārus pēc iespejams mazāk gājieniem."
+      );
+    });
+  }
+</script>
+</body>
+</html>

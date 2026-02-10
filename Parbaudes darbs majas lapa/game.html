@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<title>Memory Game</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px;
+}
+
+#mainSquare {
+  width: 420px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.smallSquare {
+  width: 100px;
+  height: 100px;
+  background-color: #059862;
+  border: 2px solid #000;
+  cursor: pointer;
+  font-size: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.smallSquare.revealed {
+  background-color: #fff;
+  cursor: default;
+}
+
+#controls {
+  margin-left: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.gameButton {
+  padding: 15px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#points {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+}
+
+#message {
+  position: absolute;
+  top: 10px;
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+}
+#gameContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#gameTitle {
+  margin-bottom: 15px;
+  font-size: 32px;
+}
+</style>
+</head>
+
+<body>
+
+<p id="message"></p>
+
+<div id="gameContainer">
+  <h1 id="gameTitle">Memory Game</h1>
+  <div id="mainSquare"></div>
+</div>
+
+<div id="controls">
+  <button id="startBtn" class="gameButton">START</button>
+  <button id="endBtn" class="gameButton">END</button>
+  <div id="points">Punkti: 0</div>
+</div>
+
+<script>
+const mainSquare = document.getElementById("mainSquare");
+const message = document.getElementById("message");
+const startBtn = document.getElementById("startBtn");
+const endBtn = document.getElementById("endBtn");
+const pointsDisplay = document.getElementById("points");
+
+const images = [
+  "🚗","🚕","🚙","🏎️",
+  "🚗","🚕","🚙","🏎️",
+  "🚓","🚑","🚒","🚐",
+  "🚓","🚑","🚒","🚐"
+];
+
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+let points = 0;
+
+function shuffle(array) {
+  return array.sort(() => Math.random() - 0.5);
+}
+
+function createBoard() {
+  mainSquare.innerHTML = "";
+  shuffle(images);
+
+  images.forEach(img => {
+    const card = document.createElement("div");
+    card.classList.add("smallSquare");
+    card.dataset.image = img;
+    card.textContent = "";
+
+    card.addEventListener("click", () => flipCard(card));
+    mainSquare.appendChild(card);
+  });
+}
+
+function flipCard(card) {
+  if (lockBoard) return;
+  if (card === firstCard) return;
+  if (card.classList.contains("revealed")) return;
+
+  card.textContent = card.dataset.image;
+  card.classList.add("revealed");
+
+  if (!firstCard) {
+    firstCard = card;
+    return;
+  }
+
+  secondCard = card;
+  checkMatch();
+}
+
+function checkMatch() {
+  lockBoard = true;
+
+  if (firstCard.dataset.image === secondCard.dataset.image) {
+    points++;
+    pointsDisplay.textContent = "Punkti: " + points;
+    resetTurn();
+  } else {
+    setTimeout(() => {
+      firstCard.textContent = "";
+      secondCard.textContent = "";
+      firstCard.classList.remove("revealed");
+      secondCard.classList.remove("revealed");
+      resetTurn();
+    }, 1000);
+  }
+}
+
+function resetTurn() {
+  [firstCard, secondCard] = [null, null];
+  lockBoard = false;
+}
+
+startBtn.addEventListener("click", () => {
+  message.textContent = "Atrodi vienādus mašīnu pārus!";
+  points = 0;
+  pointsDisplay.textContent = "Punkti: 0";
+  createBoard();
+});
+
+endBtn.addEventListener("click", () => {
+  message.textContent = "Spēle beigusies!";
+  mainSquare.innerHTML = "";
+});
+document.getElementById("goBackBtn").addEventListener("click", () => {
+  window.location.href = "index.html";
+});
+</script>
+
+</body>
+</html>
